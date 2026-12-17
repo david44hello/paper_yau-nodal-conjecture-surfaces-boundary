@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "YauNodal",
+  "definition_names": [],
+  "theorem_names": [
+    "YauNodal.lemma_3_1_eq_3_3",
+    "YauNodal.lemma_3_1_nonneg",
+    "YauNodal.sec3_1_tree_admissible",
+    "YauNodal.ope26_lemma_5_4",
+    "YauNodal.thm_3_3",
+    "YauNodal.thm_1_2_a",
+    "YauNodal.cor_3_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
