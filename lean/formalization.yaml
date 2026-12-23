@@ -1,0 +1,278 @@
+version: v0.4
+project:
+  name: >-
+    Yau's upper bound for the length of nodal sets on smooth surfaces with C^{1,1} boundary
+  description: >-
+    Twelve compared theorems on the zero sets (nodal sets) of eigenfunctions on surfaces with boundary.
+    Let M be a compact connected surface with a smooth Riemannian metric and nonempty C^{1,1} boundary.
+    (Theorem 1.1) There is a constant C that depends only on M and its metric such that every
+    eigenfunction u of the Laplace-Beltrami operator with eigenvalue lambda > 0 has a zero set inside M
+    of length at most C sqrt(lambda). One constant serves the Dirichlet condition, the Neumann condition
+    and all Robin conditions with constant coefficient mu >= 0, also if the condition changes from one
+    boundary component to the next. In 1982 Yau asked for an upper bound of this
+    order. (Theorem 1.2) A local inequality between length and growth: in the plane, part (a), on
+    squares of any side l up to 1 whose disk of radius 2000 l lies in the domain, for any size of the logarithmic L^2 growth, and on a compact part of
+    any smooth surface, part (b), for the equation -Delta u + V u = lambda u with a smooth potential and any
+    real lambda. In the plane it has the form Delta u + p (lambda - V) u = 0, with a smooth function p that
+    lies between two positive constants and has a bounded gradient. (Theorem 1.3) The bound C sqrt(lambda) with the Robin coefficient alpha sigma(x), for a fixed positive
+    Lipschitz function sigma, with one constant for all alpha in [0, infinity] that are constant on each
+    boundary component. (Theorem 1.4) The bound C (1 + sqrt(max(lambda, 0))) for -Delta u + V u = lambda u,
+    (a) with the coefficient alpha sigma(x), and (b) with a Robin coefficient tau(x) of any sign, which is
+    proved here for C^{1,1} boundaries and Lipschitz tau. (Corollary 1.5) For large lambda the length in Theorem 1.1 is also at
+    least c sqrt(lambda), with c > 0 that depends only on M and its metric. The paper takes this from a
+    theorem of Logunov, the library has a proof for surfaces. Also compared are the common form of Theorems 1.3
+    and 1.4 with the coefficient alpha sigma + tau, the planar Theorem 3.3, Corollary 3.4, and two statements of Lemma 3.1:
+    inequality (3.3) and that the growth is not negative.
+    Eigenfunctions are classical: smooth inside and C¹ up to the boundary. That every weak
+    eigenfunction (1.2) is of this kind is elliptic regularity. The paper cites it as known, and it is
+    not in Lean. The surface M is given as a part of a larger smooth surface S with a smooth metric, as in Section 2 of
+    the paper. That every compact surface of Theorem 1.1 lies in such an S is Lemma 2.1, and it is not
+    in Lean.
+    No published result is a hypothesis. The planar part rests on the public Lean proof of
+    "Sharp nodal length on smooth surfaces" at https://github.com/openai/math, which is included.
+    Not covered are Remark 1.6, the vanishing order and the doubling bound for the lift after Theorem 1.3, Lemmas 2.1 and 2.2, Proposition
+    3.2, Section 4, Lemma 5.1, Proposition 5.2, Lemma 6.1 and Proposition 7.1. The Lean proofs of the
+    theorems take another way than Sections 3 to 6 of the paper. So the results in this list are not checked.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, math.DG, math.SP]
+  msc2020: [58J50, 35P15, 35J25, 28A75]
+sources:
+- title: "Yau's Nodal Conjecture Holds on Smooth Surfaces with Boundary"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25323553"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25323553
+  relationship: formalizes
+  note: >-
+    Preprint; this DOI stands for all versions. Section, theorem and equation numbers are those of
+    version 2 (doi:10.5281/zenodo.25548351). The formalization covers Theorems 1.1, 1.2, 1.3, 1.4 and 3.3,
+    Corollaries 1.5 and 3.4 and two statements of Lemma 3.1; status.scope names what is left out.
+- title: "Sharp nodal length on smooth surfaces"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: other
+  location: https://github.com/openai/math
+  relationship: other
+  note: >-
+    Preprint, September 23, 2026, on closed surfaces. Its uniform estimates in the plane are used in the proof of Theorem 3.3.
+    The public Lean proof of these estimates is a part of the library, see related_formalizations.
+- title: "Problem section"
+  authors: [Shing-Tung Yau]
+  id: "10.1515/9781400881918-035"
+  type: paper
+  location: https://doi.org/10.1515/9781400881918-035
+  relationship: background
+  note: >-
+    Seminar on Differential Geometry, Ann. of Math. Stud. 102, Princeton Univ. Press, 1982, pp. 669-706.
+    Problem 74 asks for bounds of the size of nodal sets.
+- title: "A uniform sharp upper bound for the nodal measure of Robin eigenfunctions in C^{1,1} domains"
+  authors: [H. Liu, L. Tian, X. Yang]
+  id: "arXiv:2612.16957"
+  type: paper
+  location: https://arxiv.org/abs/2612.16957
+  relationship: background
+  note: >-
+    The bound for flat domains. The paper follows its frequency function and its division of the cubes at
+    the boundary. The Lean proof has the lift to three dimensions, the doubling index and the
+    division near the boundary in common with it.
+- title: "Nodal sets of Laplace eigenfunctions: proof of Nadirashvili's conjecture and of the lower bound in Yau's conjecture"
+  authors: [Alexander Logunov]
+  id: "10.4007/annals.2018.187.1.5"
+  type: paper
+  location: https://doi.org/10.4007/annals.2018.187.1.5
+  relationship: background
+  note: >-
+    Ann. of Math. (2) 187 (2018), no. 1, 241-262. The paper takes the lower bound of Corollary 1.5 from Theorem 1.1 there.
+    The library does not use it. It proves the lower bound for surfaces by itself.
+related_formalizations:
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    A public Lean library, Apache License 2.0. 56 files of its folder lean/OAI/Analysis/NodalLength are included in
+    OAI/Analysis/NodalLength. They were made modules, and two proofs were adapted to Lean 4.35. The
+    definition of the Laplace-Beltrami operator and the estimates in the plane come from there.
+- id: https://github.com/david44hello/paper_yau-nodal-conjecture-surfaces-boundary
+  relationship: builds-on
+  note: >-
+    The Lean files published with versions 1 and 2 of the same paper. They prove Theorem 3.3, Theorem 1.2(a) and
+    Corollary 3.4 with Proposition 3.2 as a hypothesis. The present library has no such hypothesis and adds
+    the theorems on surfaces.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Yau's upper bound for the length of nodal sets on smooth surfaces with C^{1,1} boundary
+  abstract: >-
+    A machine-checked proof that the interior zero set of an eigenfunction with eigenvalue lambda > 0 on a compact connected smooth
+    Riemannian surface with nonempty C^{1,1} boundary has length at most C sqrt(lambda), with one constant for all Dirichlet,
+    Neumann and nonnegative Robin conditions whose parameter in [0, infinity] is constant on each boundary component. For large
+    lambda the length is also at least c sqrt(lambda), with c > 0. The bound C sqrt(lambda) also holds for variable positive
+    Lipschitz Robin weights, where C depends on the weight as well. For smooth potentials and for Lipschitz Robin
+    coefficients of any sign the bound is C (1 + sqrt(max(lambda, 0))). A local inequality between length and growth is
+    proved in the plane and on surfaces. Eigenfunctions are smooth inside and C^1 up to the boundary, and the surface is given as a part of
+    a larger smooth surface. No published result is a hypothesis.
+status:
+  scope: >-
+    The twelve compared theorems state Theorems 1.1, 1.2(a), 1.2(b), 1.3, 1.4(a), 1.4(b) and 3.3, Corollaries 1.5 and 3.4, two statements of
+    Lemma 3.1, and the common form of Theorems 1.3 and 1.4. No published result and no step of the paper is a
+    hypothesis. RegistryChallenge.lean has twelve open proofs, one for each compared theorem. No other
+    file has open proofs. Not formalized: that weak eigenfunctions are classical (elliptic regularity),
+    Remark 1.6, the vanishing order and the doubling bound for the lift after Theorem 1.3, Lemma 2.1 (every
+    compact surface of Theorem 1.1 lies in a larger smooth surface), Lemma 2.2, Proposition 3.2, Section 4,
+    Lemma 5.1, Proposition 5.2, Lemma 6.1 and Proposition 7.1. The Lean proofs of the theorems take
+    another way than Sections 3 to 6 of the paper. So the results in this list are not checked.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Eigenfunctions are classical, and the surface is a part of a larger smooth surface S. In Theorem 1.2(b) S is the interior
+    of the surface, and the distance is measured inside S. On balls that stay inside the surface it is the
+    distance of the surface. The L^2 norms of (1.7) use the two-dimensional Hausdorff measure, which is
+    the area up to a constant factor that cancels. V0, V1 and B are any bounds of |V|, |grad V| and the
+    logarithmic growth, in place of the suprema. Theorem 1.4(b) is proved for C^{1,1} boundaries and Lipschitz tau, where
+    the paper has C^{2,1} and C^{1,1}, with one constant for all divisions of the boundary. The proof near the boundary is not
+    the printed Section 4: it uses weighted volume integrals in three dimensions, no reflection, and no
+    compactness argument for the doubling index and the parts without zeros. The planar part rests on
+    the library https://github.com/openai/math and not on the printed proof of Proposition 3.2. WHAT_TO_READ.md lists all places where a
+    statement or a proof differs from the paper.
+alignment:
+  statements:
+  - source: "Theorem 1.1"
+    lean: YauNodal.Surface.thm_1_1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The length of the zero set inside M is at most C sqrt(lambda), for every lambda > 0, with one
+      constant C for all boundary parameters in [0, infinity] that are constant on each boundary
+      component. M is a compact connected C^{1,1} domain in a smooth Riemannian surface S.
+      Eigenfunctions are classical: smooth inside and C^1 up to the boundary.
+  - source: "Theorem 1.2(b)"
+    lean: YauNodal.Surface.thm_1_2_b
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      K is a nonempty compact set in a connected open set U whose closure is compact, and u solves
+      the equation on U and is not zero everywhere there. S is the interior of the surface. V0 and
+      V1 are any bounds of |V| and |grad V| on U, and B is any bound of the logarithmic growth at
+      the points of K, so the suprema of the paper are allowed. The distance is measured inside S.
+      On balls that stay inside the surface it is the distance of the surface. The L^2 norms use the
+      two-dimensional Hausdorff measure, which is the area up to a constant factor that cancels in
+      the quotient.
+  - source: "Theorem 1.3"
+    lean: YauNodal.Surface.thm_1_3
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      As Theorem 1.1, with the coefficient alpha sigma, for a positive Lipschitz function sigma on
+      the boundary. The constant depends on M, the metric and sigma only.
+  - source: "Theorem 1.4(a)"
+    lean: YauNodal.Surface.thm_1_4_a
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For -Delta u + V u = lambda u with a smooth potential V and every real lambda: the length is
+      at most C (1 + sqrt(max(lambda, 0))), with one constant for all lambda and all alpha in [0,
+      infinity] that are constant on each boundary component.
+  - source: "Theorem 1.4(b)"
+    lean: YauNodal.Surface.thm_1_4_b
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Stronger than printed: the boundary is only C^{1,1} and tau is only Lipschitz, where the paper
+      has C^{2,1} and C^{1,1}, and one constant serves all divisions of the boundary into a
+      Dirichlet part and a Robin part that are unions of whole boundary components. tau may have any
+      sign.
+  - source: "Corollary 1.5"
+    lean: YauNodal.Surface.cor_1_5
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Both bounds for eigenvalues lambda >= lambda_0: the length is between c sqrt(lambda) and C
+      sqrt(lambda), with constants c, C, lambda_0 > 0 that serve all boundary parameters in [0,
+      infinity] that are constant on each boundary component. The paper takes the lower bound from a
+      theorem of Logunov. The library proves it for surfaces by a direct argument.
+  - source: "Theorems 1.3 and 1.4, common form"
+    lean: YauNodal.Surface.thm_main
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The theorem behind 1.3 and 1.4: the boundary condition has the coefficient alpha sigma + tau,
+      with a positive Lipschitz sigma and a Lipschitz tau of any sign. The length is at most C (1 +
+      sqrt(max(lambda, 0))), with one constant for all lambda and all alpha that are constant on
+      each boundary component. The paper does not print this combination.
+  - source: "Theorem 1.2(a)"
+    lean: YauNodal.thm_1_2_a
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Inequality (1.6) in the plane, for a smooth function p with 0 < p_- <= p <= p_+ and bounded
+      gradient, and a smooth potential V, for every solution u that is not zero everywhere. V0 and
+      V1 are any bounds of |V| and |grad V|. The constant depends only on the upper bound of p and
+      on the bound of |grad p|. The second part is the case V = 0, lambda > 0 with sqrt(lambda),
+      with the same constant.
+  - source: "Theorem 3.3"
+    lean: YauNodal.thm_3_3
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Inequality (3.10), for k > 0, every smooth q with |q| <= Lambda_0 and |grad q| <= Lambda_1,
+      every solution u that is not zero everywhere, all squares of side at most 1 with the margin of
+      the paper, and every size of the growth. The proof rests on the uniform estimates of the
+      library https://github.com/openai/math, which are proved in the folder OAI. It does not use
+      the printed proof of Proposition 3.2.
+  - source: "Corollary 3.4"
+    lean: YauNodal.cor_3_4
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The same statement as Theorem 1.2(a), as in the paper.
+  - source: "Lemma 3.1, inequality (3.3)"
+    lean: YauNodal.lemma_3_1_eq_3_3
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For k > 0, every function u that is smooth on the domain, also if it solves no equation, and
+      every square of side s whose closed disk of radius 1000 s lies in the domain. Quotients with
+      denominator 0 and the logarithm of 0 count as 0 here, as always in Lean.
+  - source: "Lemma 3.1, the growth is not negative"
+    lean: YauNodal.lemma_3_1_nonneg
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every function u that is smooth on the domain, and every square of side s whose closed
+      disk of radius 1000 s lies in the domain. Quotients with denominator 0 and the logarithm of 0
+      count as 0 here, as always in Lean.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular Hausdorff measure, the divergence theorem on boxes, Riemannian
+  metrics on vector bundles and smooth manifolds.
