@@ -1,41 +1,45 @@
 # Yau's Nodal Conjecture Holds on Smooth Surfaces with Boundary
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v2` (December 23, 2026)  
+**Permanent record:** https://mathpreprints.org/DVBHF.NXZUU  
+**Zenodo, latest version:** https://doi.org/10.5281/zenodo.25323553  
+**Zenodo, version 2:** https://doi.org/10.5281/zenodo.25548351  
+**Zenodo, version 1 (December 17, 2026):** https://doi.org/10.5281/zenodo.25323554
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source with figures, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Yau's Nodal Conjecture Holds on Smooth Surfaces with Boundary*.
+This repository contains the paper (version 2), its LaTeX source with figures, and the Lean 4 files for part of the proof (`lean/` and `comparator/`, unchanged since version 1).
 
-## Summary
+## Abstract
 
-We prove Yau's sharp nodal length upper bound `H¹_g(Z_u) ≤ C(M, g)√λ` on every compact connected smooth Riemannian surface `(M, g)` with nonempty `C^{1,1}` boundary. A single geometric constant `C(M, g)` holds uniformly across all Dirichlet, Neumann, nonnegative Robin, and mixed componentwise boundary conditions, combining with Logunov's interior lower bound to give sharp two-sided high-frequency asymptotics. Our proof builds a multiscale bridge uniting interior tilted-Carleman excursion packing with curved-collar three-dimensional harmonic reflection. On any ambient smooth isothermal patch, a root-excursion split gives a standalone scale-invariant nodal-growth inequality scaling linearly in the local doubling index, without real-analyticity. Exact 3D-to-2D Moser transfer and disjoint Fubini slice summation then pass boundary doubling bounds directly into interior patches. The same method covers uniform variable-impedance Robin conditions, smooth Schrödinger operators `−Δ_g + V`, and arbitrary fixed signed Robin coefficients on `C^{2,1}` boundaries via a zero-drift conformal gauge.
+In 1982 Yau asked whether the zero set of a Laplace eigenfunction with eigenvalue λ has size comparable to √λ. For smooth metrics the lower bound is known in all dimensions, but the upper bound can fail from dimension three on. We prove that the upper bound, length at most C√λ, holds on every compact smooth Riemannian surface with C^{1,1} boundary. One constant, which depends only on the surface, covers Dirichlet, Neumann, and nonnegative Robin conditions, even when the condition changes from one boundary component to the next. Earlier sharp upper bounds are for real-analytic metrics, flat domains, or surfaces without boundary. In the proof we add one variable to make the eigenfunction harmonic. A three-dimensional frequency function then controls its growth near the boundary, and inside the surface we convert that growth into length. Our argument also handles variable Robin weights, smooth Schrödinger operators, and fixed Robin coefficients of either sign on C^{2,1} boundaries.
 
-## Repository Contents
+## Contents
 
 | Path | Description |
 | --- | --- |
-| `paper/yau_nodal_conjecture_surfaces_boundary_v1.pdf` | Frozen `v1` manuscript PDF (34 pages) |
-| `paper/yau_nodal_conjecture_surfaces_boundary.tex` | Public LaTeX source for `v1` |
-| `paper/figures/` | Figure 1 and Figure 2 vector PDFs |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`YauNodal`, `4` unconditional `PROVED` + `3` conditional `PROVED GIVEN` = `7` mapped declarations across `14` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and frozen statement digest |
+| `paper/yau_nodal_conjecture_surfaces_boundary_v2.pdf` | The paper, version 2 (37 pages) |
+| `paper/yau_nodal_conjecture_surfaces_boundary.tex` | LaTeX source of version 2 |
+| `paper/figures/` | Figures 1 and 2 |
+| `lean/` | Lean 4 files, the same as in version 1 |
+| `comparator/` | Challenge file and configuration for `lake comparator`, the same as in version 1 |
+| `SHA256SUMS` | SHA-256 checksums |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`4` unconditional `PROVED` + `3` conditional `PROVED GIVEN` = `7` mapped declarations, `0` custom axioms; Theorems 1.1, 1.2(b), 1.3, 1.4, and Proposition 3.2 kept in paper):** The multiscale argument of Section 3 is verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`: Theorems 3.3 and 1.2(a) (and Corollary 3.4) are derived from Proposition 3.2, which enters as an explicit hypothesis; the packing lemma, the tilt inequality and nonnegativity of Lemma 3.1, and the admissibility of the subdivision squares are proved with no cited input. Theorems 1.1, 1.2(b), 1.3, and 1.4 and Proposition 3.2 remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: [`lean/`](lean/) (checked with `lake comparator` using `nanoda` 0.4.32). Of 7 checked statements (using only Lean's three standard axioms), 3 (Theorem 3.3, Theorem 1.2(a), and Corollary 3.4) are proved from Proposition 3.2, which is passed as a hypothesis. Appendix B of the paper derives that proposition by hand from the cited papers, and this step is not formalized. The other 4 are auxiliary statements proved unconditionally: the inequality (3.3), the bound E(Q, b) ≥ 0 of Lemma 3.1, the admissibility of the subdivision squares in Section 3.1, and the packing lemma of OpenAI (2026, Lemma 5.4). The rest of the paper, including the main Theorem 1.1 and Theorems 1.2(b), 1.3, and 1.4, is not formalized.
 
-## How to Verify
+The Lean files were written for version 1 and are unchanged. The statements that they name have the same numbers in version 2. One equation number is different: the files cite Corollary 3.4 by its version 1 equation number (3.19). In version 2 this is inequality (1.6). The line numbers and the entry on Section 7 in `lean/CLAIM_MAP.tsv` also refer to version 1.
 
-From the repository root:
+To verify, run from the root of the repository:
 
 ```bash
 sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
 (cd lean && bash scripts/check.sh)
 ```
 
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+For the comparator check, see [`comparator/README.md`](comparator/README.md).
 
 ## License
 
-- Manuscript and figures (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- Paper and figures (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- Lean 4 files, comparator configuration, and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
