@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-24 04:42:22 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 063124804372c52cc1d9579adeb2131f02193e15d3e565a49f30f806acc0c443
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-24 04:42:12 UTC (signed by DigiCert, serial 0x3023091EDC6AC2EFA9AF53C0475979CB; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-24 04:42 UTC (3 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981394 at 2026-12-24 04:56:01 UTC (block hash 00000000000000000001f2cb93f06db41198bf63f5c566388cdc0786e625f829; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 063124804372c52cc1d9579adeb2131f02193e15d3e565a49f30f806acc0c443) at 2026-12-24 04:42:12 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): yau_nodal_conjecture_surfaces_boundary_v3.pdf.tsr certifies yau_nodal_conjecture_surfaces_boundary_v3.pdf (SHA-256 1a4705d4d57c922d4763a1b2641fd99bb7571256c0138bf313d1128ef88c807d) at 2026-12-24 04:42:12 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 063124804372c52cc1d9579adeb2131f02193e15d3e565a49f30f806acc0c443) — Pending Bitcoin confirmation — submitted 2026-12-24 04:42 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): yau_nodal_conjecture_surfaces_boundary_v3.pdf.ots certifies yau_nodal_conjecture_surfaces_boundary_v3.pdf (SHA-256 1a4705d4d57c922d4763a1b2641fd99bb7571256c0138bf313d1128ef88c807d) — Pending Bitcoin confirmation — submitted 2026-12-24 04:42 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 063124804372c52cc1d9579adeb2131f02193e15d3e565a49f30f806acc0c443) — Confirmed in Bitcoin block #981394 at 2026-12-24 04:56:01 UTC (block 00000000000000000001f2cb93f06db41198bf63f5c566388cdc0786e625f829).
+- OpenTimestamps (.ots): yau_nodal_conjecture_surfaces_boundary_v3.pdf.ots certifies yau_nodal_conjecture_surfaces_boundary_v3.pdf (SHA-256 1a4705d4d57c922d4763a1b2641fd99bb7571256c0138bf313d1128ef88c807d) — Confirmed in Bitcoin block #981394 at 2026-12-24 04:56:01 UTC (block 00000000000000000001f2cb93f06db41198bf63f5c566388cdc0786e625f829).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
