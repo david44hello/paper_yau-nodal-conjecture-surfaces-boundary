@@ -1,14 +1,8 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Laplacian
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.MeasureTheory.Measure.Hausdorff
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib
+public import OAI.Analysis.NodalLength.Model
 
 /-!
 # Definitions
@@ -24,13 +18,34 @@ Section 3 of the paper. The plane is `EuclideanSpace ℝ (Fin 2)`, so disks are 
   and `freq` is `N(Q) = m(Q, 0)`.
 * `InCoeffClass Ω Λ₀ Λ₁ q` is `q ∈ 𝒫(Ω; Λ₀, Λ₁)`; `IsSolution31 Ω k q u` says that `u` is a
   nonzero smooth real solution of (3.1), `Δu + k² q u = 0` in `Ω`.
-* The `A`-adic subdivision tree of a root square of center `c` and side `ℓ₀`: a square at depth
-  `j` has an index `i : Fin 2 → ℕ` with `i t < A ^ j`, side `cellSide A ℓ₀ j`, and center
-  `cellCenter A c ℓ₀ j i`. `ancFrom A j' j i` is the index at depth `j` of the ancestor of the
-  depth-`j'` square of index `i`.
+-/
+
+/-!
+# Surfaces with boundary and their eigenfunctions
+
+As in Section 2 of the paper, the surface `(M, g)` is a compact connected piece `M` of a smooth
+Riemannian surface `S` without boundary, and its boundary is locally a `C^{1,1}` graph in smooth
+coordinates of `S`. The metric of `S` is smooth, its distance is the Riemannian distance. That every
+compact surface of Theorem 1.1 lies in such an `S` is Lemma 2.1 of the paper, and it is not in Lean.
+
+Eigenfunctions are classical: smooth inside and `C¹` up to the boundary. That every weak
+eigenfunction (1.2) is of this kind is elliptic regularity. The paper cites it as known, and it is
+not in Lean.
+
+* `SharpNodal.Plane`, `laplaceBeltrami` and `coordinateMetric` come from the library https://github.com/openai/math.
+* `IsC11Domain M`: `M` is compact, connected, has nonempty boundary, and is a `C^{1,1}` domain.
+* `IsOutwardNormal M x ν`: `ν` is the outward unit normal of `M` at the boundary point `x`.
+* `IsEigenfunction M V α σ τ lam u`: `u` is a nontrivial solution of the boundary value problem
+  `-Δ_g u + V u = λ u` in the interior, `u = 0` where `α = ∞`, and
+  `∂_ν u + (α σ + τ) u = 0` where `α < ∞`, in the classical sense (1.1): `u` is `C¹` up to the
+  boundary and smooth inside.
 -/
 
 @[expose] public section
+
+section
+
+/-! ## Domains of the plane (Section 3 of the paper) -/
 
 noncomputable section
 
@@ -95,88 +110,83 @@ def Setting31 (Λ₀ Λ₁ : ℝ) (Ω : Set Plane) (q : Plane → ℝ) (k : ℝ)
 def RootSquare (Ω : Set Plane) (c : Plane) (ℓ₀ : ℝ) : Prop :=
   0 < ℓ₀ ∧ ℓ₀ ≤ 1 ∧ ball c (2 * diskRatio * ℓ₀) ⊆ Ω
 
-/-! ## The `A`-adic subdivision tree of a root square -/
-
-/-- An index of a square of the tree: its column and row. -/
-abbrev Idx : Type := Fin 2 → ℕ
-
-/-- The indices of the `A^j × A^j` squares at depth `j`. -/
-def levelIdx (A j : ℕ) : Finset Idx :=
-  Fintype.piFinset fun _ => Finset.range (A ^ j)
-
-/-- The side `A^{-j} ℓ₀` of a depth-`j` square. -/
-def cellSide (A : ℕ) (ℓ₀ : ℝ) (j : ℕ) : ℝ :=
-  ℓ₀ / (A : ℝ) ^ j
-
-/-- The center of the depth-`j` square of index `i` in the tree of the root square of center
-`c` and side `ℓ₀`. -/
-def cellCenter (A : ℕ) (c : Plane) (ℓ₀ : ℝ) (j : ℕ) (i : Idx) : Plane :=
-  WithLp.toLp 2 fun t => c t - ℓ₀ / 2 + ((i t : ℝ) + 1 / 2) * cellSide A ℓ₀ j
-
-/-- The index at depth `j ≤ j'` of the ancestor of the depth-`j'` square of index `i`. -/
-def ancFrom (A j' j : ℕ) (i : Idx) : Idx :=
-  fun t => i t / A ^ (j' - j)
-
-/-- A square of the tree, as (depth, index). -/
-abbrev Node : Type := ℕ × Idx
-
-/-- The closed square of a node. -/
-def nodeSquare (A : ℕ) (c : Plane) (ℓ₀ : ℝ) (Q : Node) : Set Plane :=
-  square (cellCenter A c ℓ₀ Q.1 Q.2) (cellSide A ℓ₀ Q.1)
-
-/-- `N(Q)` at a node. -/
-def nodeFreq (A : ℕ) (k : ℝ) (u : Plane → ℝ) (c : Plane) (ℓ₀ : ℝ) (Q : Node) : ℝ :=
-  freq k u (cellCenter A c ℓ₀ Q.1 Q.2) (cellSide A ℓ₀ Q.1)
-
-/-- `m(Q, b)` at a node. -/
-def nodeTilted (A : ℕ) (k : ℝ) (u : Plane → ℝ) (c : Plane) (ℓ₀ : ℝ) (Q : Node) (b : Plane) :
-    ℝ :=
-  normTilted k u (cellCenter A c ℓ₀ Q.1 Q.2) (cellSide A ℓ₀ Q.1) b
-
-/-- The stopping time of Theorem 3.3 on the descending path from depth `j₀` to the terminal
-square of index `i` at depth `d`: the first depth `j ∈ [j₀, d]` with `N ≤ L`, and `d` if there
-is none. -/
-def stopDepth (A : ℕ) (k : ℝ) (u : Plane → ℝ) (c : Plane) (ℓ₀ L : ℝ) (j₀ d : ℕ) (i : Idx) :
-    ℕ :=
-  haveI := Classical.decPred fun j : ℕ => nodeFreq A k u c ℓ₀ (j, ancFrom A d j i) ≤ L
-  (insert d ((Finset.Icc j₀ d).filter
-    fun j => nodeFreq A k u c ℓ₀ (j, ancFrom A d j i) ≤ L)).min' (Finset.insert_nonempty _ _)
-
-/-- The random-path quantity of (3.7) on the path from depth `j₀` to the terminal square `i`,
-stopped at `T = stopDepth`, with tilts `b` at the nodes:
-`Σ_{j=j₀}^{T} m(Q_j, b_j) + Σ_{j=j₀}^{T-1} |b_{j+1} - b_j|`. -/
-def pathCost (A : ℕ) (k : ℝ) (u : Plane → ℝ) (c : Plane) (ℓ₀ L : ℝ) (j₀ d : ℕ)
-    (b : ℕ → Idx → Plane) (i : Idx) : ℝ :=
-  let T := stopDepth A k u c ℓ₀ L j₀ d i
-  (∑ j ∈ Finset.Icc j₀ T, nodeTilted A k u c ℓ₀ (j, ancFrom A d j i) (b j (ancFrom A d j i))) +
-    ∑ j ∈ Finset.Ico j₀ T, ‖b (j + 1) (ancFrom A d (j + 1) i) - b j (ancFrom A d j i)‖
-
-/-- The parent index `ancFrom A j (j - 1)` of a node at depth `j ≥ 1`. -/
-def parent (A : ℕ) (Q : Node) : Node :=
-  (Q.1 - 1, ancFrom A Q.1 (Q.1 - 1) Q.2)
-
-/-- Hypotheses (a) and (b) of Proposition 3.2(3) on a family `F` of squares of the depth-`d`
-tree other than the root: (a) `N(Q^p) ≤ H < N(Q)`; (b) two nested members are separated by an
-intermediate square `S` with `N(S) ≤ L`. -/
-def EntryFamily (A : ℕ) (k : ℝ) (u : Plane → ℝ) (c : Plane) (ℓ₀ L H : ℝ) (d : ℕ)
-    (F : Finset Node) : Prop :=
-  (∀ Q ∈ F, 1 ≤ Q.1 ∧ Q.1 ≤ d ∧ Q.2 ∈ levelIdx A Q.1) ∧
-  (∀ Q ∈ F, nodeFreq A k u c ℓ₀ (parent A Q) ≤ H ∧ H < nodeFreq A k u c ℓ₀ Q) ∧
-  (∀ Q₁ ∈ F, ∀ Q₂ ∈ F, Q₁.1 < Q₂.1 → ancFrom A Q₂.1 Q₁.1 Q₂.2 = Q₁.2 →
-    ∃ j, Q₁.1 < j ∧ j < Q₂.1 ∧ nodeFreq A k u c ℓ₀ (j, ancFrom A Q₂.1 j Q₂.2) ≤ L)
-
-/-- The witness property (3.9) of Proposition 3.2(3) and of [Ope26, Lemma 5.4] for a family `F`
-and a member `Q`: a measurable `Y ⊆ D Q` (the concentric dilation by `D`) with `|Y| ≥ δ |Q|` and,
-for almost every `y ∈ Y`, at most `J` members of `F` of smaller side contain `y`. -/
-def HasWitness (A : ℕ) (c : Plane) (ℓ₀ D δ : ℝ) (J : ℕ) (F : Finset Node) (Q : Node) :
-    Prop :=
-  ∃ Y : Set Plane, MeasurableSet Y ∧
-    Y ⊆ square (cellCenter A c ℓ₀ Q.1 Q.2) (D * cellSide A ℓ₀ Q.1) ∧
-    ENNReal.ofReal (δ * cellSide A ℓ₀ Q.1 ^ 2) ≤ volume Y ∧
-    ∀ᵐ y ∂volume, y ∈ Y →
-      haveI := Classical.decPred fun F' : Node =>
-        cellSide A ℓ₀ F'.1 < cellSide A ℓ₀ Q.1 ∧ y ∈ nodeSquare A c ℓ₀ F'
-      (F.filter fun F' => cellSide A ℓ₀ F'.1 < cellSide A ℓ₀ Q.1 ∧
-        y ∈ nodeSquare A c ℓ₀ F').card ≤ J
-
 end YauNodal
+
+end
+
+end
+
+section
+
+/-! ## Surfaces with boundary and their eigenfunctions -/
+
+open MeasureTheory Set Manifold Bundle
+open scoped ContDiff Topology
+
+noncomputable section
+
+namespace YauNodal.Surface
+
+open OAI.SharpNodal (Plane laplaceBeltrami)
+
+variable {S : Type*} [MetricSpace S] [ChartedSpace Plane S] [IsManifold 𝓘(ℝ, Plane) ∞ S]
+  [RiemannianBundle (fun x : S => TangentSpace 𝓘(ℝ, Plane) x)]
+
+omit [IsManifold 𝓘(ℝ, Plane) ∞ S] [RiemannianBundle (fun x : S => TangentSpace 𝓘(ℝ, Plane) x)] in
+/-- `M` is a compact connected domain of `S` with nonempty boundary, and near each boundary point
+it is the set `y₁ ≥ f(y₀)` in smooth coordinates `y`, where `f` is `C¹` with Lipschitz `f'`. -/
+structure IsC11Domain (M : Set S) : Prop where
+  isCompact : IsCompact M
+  isConnected : IsConnected M
+  boundary_nonempty : (frontier M).Nonempty
+  graph : ∀ x ∈ frontier M, ∃ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, Plane) ∞ S, ∃ f : ℝ → ℝ,
+    x ∈ e.source ∧ ContDiff ℝ 1 f ∧ (∃ L, LipschitzWith L (deriv f)) ∧
+      M ∩ e.source = {y ∈ e.source | f (e y 0) ≤ e y 1}
+
+/-- `ν` is the outward unit normal of `M` at `x`: the normalized gradient of a `C¹` function `F`
+with `M = {F ≤ 0}` near `x`, `F x = 0` and `dF x ≠ 0`. -/
+def IsOutwardNormal (M : Set S) (x : S) (ν : TangentSpace 𝓘(ℝ, Plane) x) : Prop :=
+  ‖ν‖ = 1 ∧ ∃ F : S → ℝ, ContMDiffAt 𝓘(ℝ, Plane) 𝓘(ℝ) 1 F x ∧ F x = 0 ∧
+    (∀ᶠ y in 𝓝 x, y ∈ M ↔ F y ≤ 0) ∧
+    ∃ κ : ℝ, 0 < κ ∧ ∀ w : TangentSpace 𝓘(ℝ, Plane) x,
+      (mfderiv 𝓘(ℝ, Plane) 𝓘(ℝ) F x w : ℝ) = κ * inner ℝ ν w
+
+/-- `α` has one value on each connected component of the boundary of `M`. -/
+def ConstOnBoundaryComponents (M : Set S) (α : S → ENNReal) : Prop :=
+  ∀ x ∈ frontier M, ∀ y ∈ connectedComponentIn (frontier M) x, α y = α x
+
+/-- The derivative of `u` at `x` in direction `ν`, where `u` is only looked at on `M`. -/
+def directional (M : Set S) (u : S → ℝ) (x : S) (ν : TangentSpace 𝓘(ℝ, Plane) x) : ℝ :=
+  mfderivWithin 𝓘(ℝ, Plane) 𝓘(ℝ) u M x ν
+
+/-- Nontrivial real solutions of `-Δ_g u + V u = λ u` in the interior of `M` with the boundary
+condition `u = 0` where `α = ∞` and `∂_ν u + (α σ + τ) u = 0` where `α < ∞`. -/
+structure IsEigenfunction (M : Set S) (V : S → ℝ) (α : S → ENNReal) (σ τ : S → ℝ) (lam : ℝ)
+    (u : S → ℝ) : Prop where
+  contMDiffOn : ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) 1 u M
+  smooth : ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ u (interior M)
+  equation : ∀ x ∈ interior M, -laplaceBeltrami u x + V x * u x = lam * u x
+  dirichlet : ∀ x ∈ frontier M, α x = ⊤ → u x = 0
+  robin : ∀ x ∈ frontier M, α x ≠ ⊤ → ∀ ν, IsOutwardNormal M x ν →
+    directional M u x ν + ((α x).toReal * σ x + τ x) * u x = 0
+  nontrivial : ∃ x ∈ M, u x ≠ 0
+
+/-- The length `𝓗¹_g` of the interior nodal set `Z_u = {x ∈ M° : u x = 0}`. -/
+def nodalLength (M : Set S) (u : S → ℝ) : ENNReal :=
+  letI : MeasurableSpace S := borel S
+  letI : BorelSpace S := ⟨rfl⟩
+  μH[1] {x | x ∈ interior M ∧ u x = 0}
+
+/-- The unnormalized `L²` norm of `u` on `B` for the Riemannian area, which is the
+two-dimensional Hausdorff measure of the Riemannian distance up to a constant factor. The factor
+cancels in the quotients of (1.7). -/
+def areaL2 (u : S → ℝ) (B : Set S) : ℝ :=
+  letI : MeasurableSpace S := borel S
+  letI : BorelSpace S := ⟨rfl⟩
+  Real.sqrt (∫ x in B, u x ^ 2 ∂μH[2])
+
+end YauNodal.Surface
+
+end
+
+end

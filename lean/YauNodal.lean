@@ -2,10 +2,8 @@
 module
 
 public import YauNodal.Defs
-public import YauNodal.Inputs
 public import YauNodal.Paper.Statements
-public import YauNodal.Proofs.Reduction
-public import YauNodal.Proofs.Growth
-public import YauNodal.Proofs.Cells
-public import YauNodal.Proofs.Multiscale
-public import YauNodal.Proofs.Packing
+public import YauNodal.Surface.Defs
+public import YauNodal.Surface.Statements
+public import YauNodal.Surface.Example
+public import YauNodal.Surface.MoreExamples

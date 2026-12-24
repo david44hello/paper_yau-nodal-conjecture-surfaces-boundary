@@ -1,22 +1,25 @@
-# Lean proofs: a planar multiscale nodal-growth inequality for Schrödinger equations
+# Lean 4 formalization: Yau's Nodal Conjecture Holds on Smooth Surfaces with Boundary
 
-After posting, the paper's link will be on the [front page of this repository](https://github.com/david44hello/paper_yau-nodal-conjecture-surfaces-boundary).
+The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_yau-nodal-conjecture-surfaces-boundary).
 
-This folder proves in Lean 4 the paper's universal planar multiscale nodal-growth inequality (Theorem 3.3) and its Schrödinger form (Theorem 1.2(a), also Corollary 3.4), for every connected open planar domain, every root square of side at most 1 whose concentric disk of radius 2R times the side lies in the domain (R = 1000), and every initial growth. Both take one explicit input: Proposition 3.2 of the paper, whose proof uses Carleman and elliptic methods that Lean's mathematical library (Mathlib) does not have. The folder also proves, with no input, the packing lemma that the paper cites from OpenAI (2026, Lemma 5.4), the tilt inequality and nonnegativity of Lemma 3.1, and the admissibility of the subdivision squares. The boundary results, Theorems 1.1, 1.3 and 1.4, and Theorem 1.2(b) are not formalized: Mathlib has no Laplace–Beltrami operator. The Lean files contain no axioms of their own.
+This folder proves the main theorems of the paper in Lean 4: Theorems 1.1, 1.2, 1.3 and 1.4, and Corollary 1.5 with both bounds. It also proves Theorem 3.3, Corollary 3.4 and two statements of Lemma 3.1. With the common form of Theorems 1.3 and 1.4 they are twelve theorems in Lean.
 
-What is proved, what is taken as given, and what is outside the formalization: [WHAT_TO_READ.md](WHAT_TO_READ.md).
+- **Nothing from the literature is assumed.** All hypotheses are conditions on the surface, the coefficients and the solution. All proofs use only Lean's three standard axioms.
+- **The surface and the eigenfunctions.** The surface is a part of a larger smooth surface, and eigenfunctions are smooth inside and C¹ up to the boundary. The [guide](WHAT_TO_READ.md) says what this means for the paper.
+- **The proofs are not the printed ones.** Near the boundary Lean takes another way than Section 4 of the paper. In the plane the proof rests on the public Lean library https://github.com/openai/math. The part that is needed is included in the folder `OAI`. The guide lists the results of the paper that are not checked.
+- The one file with open proofs is `RegistryChallenge.lean`. It states the twelve compared theorems for an independent check with `lake comparator`.
 
-## How to verify
+Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). `CLAIM_MAP.tsv` has one line on each claim of the paper, and [AUDIT_NOTES.md](AUDIT_NOTES.md) has further notes.
 
-1. Install Lean's toolchain manager `elan`: <https://lean-lang.org/install/>.
-2. In this folder, run
+## How to check it
 
-       bash scripts/check.sh
+Install Lean 4 with `elan` and run, in this folder:
 
-   It fetches the compiled Mathlib library, builds every proof, checks the hashes of the frozen statement files, and compares the axioms that Lean reports for each theorem with [AUDIT.md](AUDIT.md). It ends with these lines:
+```bash
+./scripts/check.sh
+lake comparator --config comparator.json
+```
 
-       Audited 7 distinct declarations across 7 mapped rows (16 unmapped).
-       PASS Published AUDIT.md matches the permitted axiom reports.
-       PASS Build, source scan and mapped declaration audit.
+The script scans the files, builds the library, the challenge and the solution, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. Its last line begins with `PASS`. The comparator checks that the library proves exactly the statements of the challenge. It ends with `Your solution is okay!`.
 
-Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`. The files in `OAI` come from https://github.com/openai/math, see `../NOTICE`.
