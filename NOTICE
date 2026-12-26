@@ -1,0 +1,18 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository contains files of another project, licensed under the Apache License 2.0 (see LICENSE):
+
+1. The 56 files in lean/OAI/Analysis/NodalLength are files of the folder lean/OAI/Analysis/NodalLength of
+   https://github.com/openai/math (commit 25d68c071b4859f800ddbe07a3d51f37830104d2), licensed under the Apache License
+   2.0. They belong to the Lean proof of the preprint "Sharp nodal length on smooth surfaces" (OpenAI, September 23,
+   2026). Each file names its source at the top. Changes: all files were made modules (the import lines, the line
+   `module` and the line that opens a public section). In AffineError.lean and Persistence.lean one proof each was
+   adapted to Lean 4.35.0. No statement and no definition was changed. The other files of that folder are not needed
+   here and were left out.
+
+2. The proofs in lean/YauNodal/Proofs/RootGrowth.lean are adapted from the files Excursions.lean, TerminalGrid.lean and
+   PlaneLength.lean of the same folder, and one lemma in lean/YauNodal/Surface/ChartLip.lean from the same library. The
+   comments in these files say so.
+
+3. The definitions of the Laplace-Beltrami operator in lean/RegistryChallenge.lean are copied from
+   lean/OAI/Analysis/NodalLength/Model.lean.

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "YauNodal.Surface.thm_1_1",
+    "YauNodal.Surface.thm_1_2_b",
+    "YauNodal.Surface.thm_1_3",
+    "YauNodal.Surface.thm_1_4_a",
+    "YauNodal.Surface.thm_1_4_b",
+    "YauNodal.Surface.cor_1_5",
+    "YauNodal.Surface.thm_main",
+    "YauNodal.thm_1_2_a",
+    "YauNodal.thm_3_3",
+    "YauNodal.cor_3_4",
+    "YauNodal.lemma_3_1_eq_3_3",
+    "YauNodal.lemma_3_1_nonneg"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
