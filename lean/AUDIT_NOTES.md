@@ -2,7 +2,7 @@
 
 ## Hypotheses
 
-No theorem has a hypothesis that stands for a published result or for a step of the paper. There are no axioms besides Lean's three. All hypotheses are conditions on the objects.
+No theorem has a hypothesis that stands for a published result, and there are no axioms besides Lean's three. In Theorem 1.2(b), Lean proves the length bound for any supplied finite upper bound `B` on the logarithmic growth and does not establish finiteness of the supremum uniformly on `K` (the global eigenfunction theorems 1.1, 1.3, 1.4 and Corollary 1.5 are unaffected). All other hypotheses are conditions on the objects.
 
 - **The surface.** The conditions in square brackets say that `S` is a smooth surface with a smooth Riemannian metric, and that its distance is the distance of this metric. `IsC11Domain M` says that `M` is a compact connected C^{1,1} domain with nonempty boundary.
 - **The weight.** `σ` is Lipschitz and positive at each boundary point. The boundary is compact, so `σ` then has a positive minimum, as in Theorem 1.3.

@@ -19,7 +19,7 @@ The paper's link is on the [front page of this repository](https://github.com/da
 
 This folder proves the main theorems of the paper in Lean 4: Theorems 1.1, 1.2, 1.3 and 1.4, and Corollary 1.5 with both bounds. It also proves Theorem 3.3, Corollary 3.4 and two statements of Lemma 3.1. With the common form of Theorems 1.3 and 1.4 they are twelve theorems in Lean.
 
-- **Nothing from the literature is assumed.** All hypotheses are conditions on the surface, the coefficients and the solution. All proofs use only Lean's three standard axioms.
+- **Nothing from the literature is assumed.** All proofs use only Lean's three standard axioms. In Theorem 1.2(b), Lean proves the length bound for any supplied finite upper bound `B` on the logarithmic growth; it does not establish finiteness of the supremum uniformly on `K` (the global eigenfunction theorems 1.1, 1.3, 1.4 and Corollary 1.5 are unaffected). All other hypotheses are conditions on the surface, the coefficients and the solution.
 - **The surface and the eigenfunctions.** The surface is a part of a larger smooth surface, and eigenfunctions are smooth inside and C¹ up to the boundary. The [guide](WHAT_TO_READ.md) says what this means for the paper.
 - **The proofs are not the printed ones.** Near the boundary Lean takes another way than Section 4 of the paper. In the plane the proof rests on the public Lean library https://github.com/openai/math. The part that is needed is included in the folder `OAI`. The guide lists the results of the paper that are not checked.
 - The one file with open proofs is `RegistryChallenge.lean`. It states the twelve compared theorems for an independent check with `lake comparator`.
