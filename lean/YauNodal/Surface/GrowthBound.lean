@@ -538,38 +538,170 @@ private lemma finite_measure_cover {X ι : Type*} [MeasurableSpace X]
       (ENNReal.ofReal_sum_of_nonneg (fun _ _ => hT)).symm
     _ = ENNReal.ofReal ((t.card : ℝ) * T) := by simp
 
-/-- Theorem 1.2(b). `S` is the interior of the surface, `V₀`, `V₁` are any bounds for `|V|` and
-`|∇V|` on `U`, and `B` is any bound for the logarithmic growth on `K`. -/
+private lemma uniform_log_growth_bound
+    (K U : Set S) (hK : IsCompact K) (hU : IsOpen U) (hUc : IsConnected U)
+    (hUcl : IsCompact (closure U))
+    (Λ ℓ₀ d : ℝ) (hΛ : 1 ≤ Λ) (hℓ₀ : 0 < ℓ₀)
+    (hbuffer : ∀ x ∈ K, Metric.closedBall x d ⊆ U)
+    (h2R : 2 * Λ * 1000 * ℓ₀ ≤ d)
+    (lam : ℝ) (V u : S → ℝ)
+    (hV : ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ V U)
+    (hu : ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ u U)
+    (heq : ∀ y ∈ U, -laplaceBeltrami u y + V y * u y = lam * u y)
+    (hne : ∃ y ∈ U, u y ≠ 0) :
+    (∀ x ∈ K, 0 < areaL2 u (Metric.ball x (ℓ₀ / Λ))) ∧
+      BddAbove ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+        areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K) := by
+  classical
+  letI : MeasurableSpace S := borel S
+  letI : BorelSpace S := ⟨rfl⟩
+  have hΛpos : 0 < Λ := by linarith
+  let r : ℝ := ℓ₀ / Λ
+  let r2 : ℝ := ℓ₀ / (2 * Λ)
+  let R : ℝ := Λ * 1000 * ℓ₀
+  let R' : ℝ := R + r2
+  have hrpos : 0 < r := div_pos hℓ₀ hΛpos
+  have hr2pos : 0 < r2 := div_pos hℓ₀ (by positivity)
+  have hRpos : 0 < R := by dsimp [R]; positivity
+  have hR'pos : 0 < R' := add_pos hRpos hr2pos
+  have hr2_le_ℓ₀ : r2 ≤ ℓ₀ := div_le_self hℓ₀.le (by linarith)
+  have hr_le_ℓ₀ : r ≤ ℓ₀ := div_le_self hℓ₀.le hΛ
+  have hℓ₀_le_R : ℓ₀ ≤ R := by dsimp [R]; nlinarith
+  have hr2_le_R : r2 ≤ R := hr2_le_ℓ₀.trans hℓ₀_le_R
+  have hr_le_R : r ≤ R := hr_le_ℓ₀.trans hℓ₀_le_R
+  have hR'd : R' ≤ d := by dsimp [R', R]; linarith [hr2_le_R]
+  have hcover : K ⊆ ⋃ p : K, Metric.ball (p : S) r2 := by
+    intro x hx
+    exact Set.mem_iUnion.mpr ⟨⟨x, hx⟩, Metric.mem_ball_self hr2pos⟩
+  obtain ⟨s, hs⟩ := hK.elim_finite_subcover
+    (fun p : K => Metric.ball (p : S) r2) (fun _ => Metric.isOpen_ball) hcover
+  have hbig : ∀ p : K,
+      IsCompact (closure (Metric.ball (p : S) R')) ∧
+        closure (Metric.ball (p : S) R') ⊆ U := fun p =>
+    compact_closure_ball hUcl
+      ((Metric.closedBall_subset_closedBall hR'd).trans (hbuffer (p : S) p.property))
+  have hintBig : ∀ p : K,
+      IntegrableOn (fun y => u y ^ 2) (Metric.ball (p : S) R') μH[2] := fun p =>
+    (areaL2_ball_facts u (p : S) R' hR'pos (hbig p).1
+      (hu.continuousOn.mono (hbig p).2)).1
+  have hposSmall : ∀ p : K, 0 < areaL2 u (Metric.ball (p : S) r2) := by
+    intro p
+    have hr2R' : Metric.ball (p : S) r2 ⊆ Metric.ball (p : S) R' :=
+      Metric.ball_subset_ball (by dsimp [R']; linarith)
+    have hcl : closure (Metric.ball (p : S) r2) ⊆ closure (Metric.ball (p : S) R') :=
+      closure_mono hr2R'
+    have hcomp : IsCompact (closure (Metric.ball (p : S) r2)) :=
+      (hbig p).1.of_isClosed_subset isClosed_closure hcl
+    have hsubU : Metric.ball (p : S) r2 ⊆ U :=
+      subset_closure.trans (hcl.trans (hbig p).2)
+    have hnz : ∃ y ∈ Metric.ball (p : S) r2, u y ≠ 0 :=
+      interior_unique U hU hUc V u lam hV hu heq hne
+        (Metric.ball (p : S) r2) Metric.isOpen_ball hsubU ⟨(p : S), Metric.mem_ball_self hr2pos⟩
+    exact (areaL2_ball_facts u (p : S) r2 hr2pos hcomp
+      (hu.continuousOn.mono (hcl.trans (hbig p).2))).2 hnz
+  obtain ⟨m, hm, _, hmle⟩ :=
+    finite_positive_lower_bound s (fun p : K => areaL2 u (Metric.ball (p : S) r2))
+      (fun p _ => hposSmall p)
+  let M : ℝ := 1 + ∑ p ∈ s, areaL2 u (Metric.ball (p : S) R')
+  have hMsum : 0 ≤ ∑ p ∈ s, areaL2 u (Metric.ball (p : S) R') :=
+    Finset.sum_nonneg (fun p _ => growth_areaL2_nonneg u _)
+  have hMpos : 0 < M := by dsimp [M]; linarith
+  have hMle : ∀ p ∈ s, areaL2 u (Metric.ball (p : S) R') ≤ M := by
+    intro p hp
+    have hsingle : areaL2 u (Metric.ball (p : S) R') ≤
+        ∑ q ∈ s, areaL2 u (Metric.ball (q : S) R') :=
+      Finset.single_le_sum (f := fun q : K => areaL2 u (Metric.ball (q : S) R'))
+        (fun q _ => growth_areaL2_nonneg u _) hp
+    dsimp [M]
+    linarith
+  have hpoint : ∀ x ∈ K,
+      0 < areaL2 u (Metric.ball x r) ∧
+        Real.log (areaL2 u (Metric.ball x R) / areaL2 u (Metric.ball x r)) ≤
+          Real.log (M / m) := by
+    intro x hx
+    rcases Set.mem_iUnion.mp (hs hx) with ⟨p, hp⟩
+    rcases Set.mem_iUnion.mp hp with ⟨hps, hxp⟩
+    have hdxp : dist x (p : S) < r2 := Metric.mem_ball.mp hxp
+    have hsubSmall : Metric.ball (p : S) r2 ⊆ Metric.ball x r := by
+      intro y hy
+      have hdy : dist y (p : S) < r2 := Metric.mem_ball.mp hy
+      have htri : dist y x ≤ dist y (p : S) + dist (p : S) x := dist_triangle y (p : S) x
+      rw [Metric.mem_ball]
+      have hdpx : dist (p : S) x < r2 := by rwa [dist_comm]
+      have hrr : r2 + r2 = r := by dsimp [r, r2]; field_simp; ring
+      linarith
+    have hsubBig : Metric.ball x R ⊆ Metric.ball (p : S) R' := by
+      intro y hy
+      have hdy : dist y x < R := Metric.mem_ball.mp hy
+      have htri : dist y (p : S) ≤ dist y x + dist x (p : S) := dist_triangle y x (p : S)
+      rw [Metric.mem_ball]
+      dsimp [R']
+      linarith
+    have hsubMid : Metric.ball x r ⊆ Metric.ball x R :=
+      Metric.ball_subset_ball hr_le_R
+    have hintR : IntegrableOn (fun y => u y ^ 2) (Metric.ball x R) μH[2] :=
+      (hintBig p).mono_set hsubBig
+    have hintr : IntegrableOn (fun y => u y ^ 2) (Metric.ball x r) μH[2] :=
+      hintR.mono_set hsubMid
+    have hden_ge_p : areaL2 u (Metric.ball (p : S) r2) ≤ areaL2 u (Metric.ball x r) :=
+      areaL2_mono_of_integrable u _ _ hsubSmall hintr
+    have hden_ge_m : m ≤ areaL2 u (Metric.ball x r) := (hmle p hps).trans hden_ge_p
+    have hden_pos : 0 < areaL2 u (Metric.ball x r) := lt_of_lt_of_le hm hden_ge_m
+    have hnum_ge_den : areaL2 u (Metric.ball x r) ≤ areaL2 u (Metric.ball x R) :=
+      areaL2_mono_of_integrable u _ _ hsubMid hintR
+    have hnum_pos : 0 < areaL2 u (Metric.ball x R) := lt_of_lt_of_le hden_pos hnum_ge_den
+    have hnum_le_M : areaL2 u (Metric.ball x R) ≤ M :=
+      (areaL2_mono_of_integrable u _ _ hsubBig (hintBig p)).trans (hMle p hps)
+    have hratio : areaL2 u (Metric.ball x R) / areaL2 u (Metric.ball x r) ≤ M / m := by
+      calc
+        areaL2 u (Metric.ball x R) / areaL2 u (Metric.ball x r)
+            ≤ M / areaL2 u (Metric.ball x r) :=
+          div_le_div_of_nonneg_right hnum_le_M hden_pos.le
+        _ ≤ M / m :=
+          div_le_div_of_nonneg_left hMpos.le hm hden_ge_m
+    exact ⟨hden_pos, Real.log_le_log (div_pos hnum_pos hden_pos) hratio⟩
+  refine ⟨fun x hx => (hpoint x hx).1, ⟨Real.log (M / m), ?_⟩⟩
+  rintro _ ⟨x, hx, rfl⟩
+  exact (hpoint x hx).2
+
+/-- Theorem 1.2(b). `S` is the interior of the surface, and `V₀`, `V₁` are any bounds for `|V|`
+and `|∇V|` on `U`. For every nonzero smooth solution `u` on `U`, the denominator `L²` norms on `K`
+are positive, the set of logarithmic growths on `K` is bounded above, and the nodal length on `K`
+is bounded using its supremum. -/
 theorem growth_bound (K U : Set S) (hK : IsCompact K) (hKne : K.Nonempty) (hKU : K ⊆ U)
     (hU : IsOpen U) (hUc : IsConnected U) (hUcl : IsCompact (closure U)) :
     ∃ Λ ℓs : ℝ, 1 ≤ Λ ∧ 0 < ℓs ∧ ℓs ≤ 1 ∧ ∀ ℓ₀ : ℝ, 0 < ℓ₀ → ℓ₀ ≤ ℓs →
       (∀ x ∈ K, IsCompact (closure (Metric.ball x (Λ * 1000 * ℓ₀))) ∧
         closure (Metric.ball x (Λ * 1000 * ℓ₀)) ⊆ U) ∧
-      ∃ C : ℝ, 0 < C ∧ ∀ (lam : ℝ) (V : S → ℝ) (V₀ V₁ : ℝ) (u : S → ℝ) (B : ℝ),
+      ∃ C : ℝ, 0 < C ∧ ∀ (lam : ℝ) (V : S → ℝ) (V₀ V₁ : ℝ) (u : S → ℝ),
         ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ V U → (∀ x ∈ U, |V x| ≤ V₀) →
         (∀ x ∈ U, ∀ w : TangentSpace 𝓘(ℝ, Plane) x,
           |directional U V x w| ≤ V₁ * ‖w‖) →
         ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ u U →
         (∀ x ∈ U, -laplaceBeltrami u x + V x * u x = lam * u x) → (∃ x ∈ U, u x ≠ 0) →
-        (∀ x ∈ K, Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
-          areaL2 u (Metric.ball x (ℓ₀ / Λ))) ≤ B) →
+        (∀ x ∈ K, 0 < areaL2 u (Metric.ball x (ℓ₀ / Λ))) ∧
+        BddAbove ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+          areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K) ∧
         letI : MeasurableSpace S := borel S
         letI : BorelSpace S := ⟨rfl⟩
         μH[1] {x | x ∈ K ∧ u x = 0} ≤
-          ENNReal.ofReal (C * (Real.sqrt (|lam| + 1 + V₀ + V₁) + B)) := by
+          ENNReal.ofReal (C * (Real.sqrt (|lam| + 1 + V₀ + V₁) +
+            sSup ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+              areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K))) := by
   classical
   obtain ⟨Λ, δ, D, hΛ, hδ, hδ1, hD, hdata⟩ := uniform_local_data K hK
   obtain ⟨d, hd, hbuffer⟩ := compact_buffer K U hK hKU hU
   have hΛpos : 0 < Λ := by linarith
-  have hdenpos : 0 < Λ * 1000 := by positivity
-  refine ⟨Λ, min δ (d / (Λ * 1000)), hΛ,
+  have hdenpos : 0 < 2 * Λ * 1000 := by positivity
+  refine ⟨Λ, min δ (d / (2 * Λ * 1000)), hΛ,
     lt_min hδ (div_pos hd hdenpos), (min_le_left _ _).trans hδ1, ?_⟩
   intro ℓ₀ hℓ₀ hℓ₀s
   have hℓ₀δ : ℓ₀ ≤ δ := hℓ₀s.trans (min_le_left _ _)
   have hℓ₀1 : ℓ₀ ≤ 1 := hℓ₀δ.trans hδ1
-  have hR : Λ * 1000 * ℓ₀ ≤ d := by
+  have h2R : 2 * Λ * 1000 * ℓ₀ ≤ d := by
     have h := (le_div_iff₀ hdenpos).mp (hℓ₀s.trans (min_le_right _ _))
     nlinarith
+  have hR : Λ * 1000 * ℓ₀ ≤ d := by nlinarith
   have hballs : ∀ x ∈ K,
       IsCompact (closure (Metric.ball x (Λ * 1000 * ℓ₀))) ∧
         closure (Metric.ball x (Λ * 1000 * ℓ₀)) ⊆ U := by
@@ -592,7 +724,15 @@ theorem growth_bound (K U : Set S) (hK : IsCompact K) (hKne : K.Nonempty) (hKU :
   have htcardpos : 0 < (t.card : ℝ) := by
     exact_mod_cast (Finset.card_pos.mpr htne)
   refine ⟨(t.card : ℝ) * (2 * D), by positivity, ?_⟩
-  intro lam V V₀ V₁ u B hV hV₀ hV₁ hu heq hne hgrowth
+  intro lam V V₀ V₁ u hV hV₀ hV₁ hu heq hne
+  obtain ⟨hpos_all, hBdd⟩ :=
+    uniform_log_growth_bound K U hK hU hUc hUcl Λ ℓ₀ d hΛ hℓ₀ hbuffer h2R
+      lam V u hV hu heq hne
+  refine ⟨hpos_all, hBdd, ?_⟩
+  let B : ℝ := sSup ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+    areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K)
+  have hgrowth : ∀ x ∈ K, Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+      areaL2 u (Metric.ball x (ℓ₀ / Λ))) ≤ B := fun x hx => le_csSup hBdd ⟨x, hx, rfl⟩
   letI : MeasurableSpace S := borel S
   letI : BorelSpace S := ⟨rfl⟩
   have hpoint : ∀ x ∈ K, 0 ≤ B ∧
@@ -619,6 +759,9 @@ theorem growth_bound (K U : Set S) (hK : IsCompact K) (hKne : K.Nonempty) (hKU :
     {x | x ∈ K ∧ u x = 0}
     (2 * D * (Real.sqrt (|lam| + 1 + V₀ + V₁) + B))
     hT hZcover (fun p _ => (hpoint (p : S) p.property).2)
-  simpa only [mul_assoc] using hfin
+  have hmul : (t.card : ℝ) * (2 * D) * (Real.sqrt (|lam| + 1 + V₀ + V₁) + B) =
+      (t.card : ℝ) * (2 * D * (Real.sqrt (|lam| + 1 + V₀ + V₁) + B)) := by ring
+  rw [← hmul] at hfin
+  exact hfin
 
 end YauNodal.Surface

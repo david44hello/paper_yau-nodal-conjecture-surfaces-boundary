@@ -95,26 +95,31 @@ theorem cor_1_5 (M : Set S) (hM : IsC11Domain M) :
   exact ⟨c, C, lam₀, hc, hC, h₀, fun lam hlam μ u hμ hu =>
     ⟨hlow lam hlam μ 1 0 u hu, hup lam (h₀.trans_le hlam) μ u hμ hu⟩⟩
 
-/-- Theorem 1.2(b). `S` is the interior of the surface, `V₀`, `V₁` are any bounds for `|V|` and
-`|∇V|` on `U`, and `B` is any bound for the logarithmic growth on `K`. The distance is measured
-inside `S`. On balls that stay inside the surface it is the distance of the surface. -/
+/-- Theorem 1.2(b). `S` is the interior of the surface, and `V₀`, `V₁` are any bounds for `|V|`
+and `|∇V|` on `U`. The distance is measured inside `S`. On balls that stay inside the surface it is
+the distance of the surface. For every nonzero smooth solution `u` on `U`, the denominator `L²`
+norms on `K` are positive, the set of logarithmic growths on `K` is bounded above, and the nodal
+length on `K` is bounded using its supremum. -/
 theorem thm_1_2_b (K U : Set S) (hK : IsCompact K) (hKne : K.Nonempty) (hKU : K ⊆ U)
     (hU : IsOpen U) (hUc : IsConnected U) (hUcl : IsCompact (closure U)) :
     ∃ Λ ℓs : ℝ, 1 ≤ Λ ∧ 0 < ℓs ∧ ℓs ≤ 1 ∧ ∀ ℓ₀ : ℝ, 0 < ℓ₀ → ℓ₀ ≤ ℓs →
       (∀ x ∈ K, IsCompact (closure (Metric.ball x (Λ * 1000 * ℓ₀))) ∧
         closure (Metric.ball x (Λ * 1000 * ℓ₀)) ⊆ U) ∧
-      ∃ C : ℝ, 0 < C ∧ ∀ (lam : ℝ) (V : S → ℝ) (V₀ V₁ : ℝ) (u : S → ℝ) (B : ℝ),
+      ∃ C : ℝ, 0 < C ∧ ∀ (lam : ℝ) (V : S → ℝ) (V₀ V₁ : ℝ) (u : S → ℝ),
         ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ V U → (∀ x ∈ U, |V x| ≤ V₀) →
         (∀ x ∈ U, ∀ w : TangentSpace 𝓘(ℝ, Plane) x,
           |directional U V x w| ≤ V₁ * ‖w‖) →
         ContMDiffOn 𝓘(ℝ, Plane) 𝓘(ℝ) ∞ u U →
         (∀ x ∈ U, -laplaceBeltrami u x + V x * u x = lam * u x) → (∃ x ∈ U, u x ≠ 0) →
-        (∀ x ∈ K, Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
-          areaL2 u (Metric.ball x (ℓ₀ / Λ))) ≤ B) →
+        (∀ x ∈ K, 0 < areaL2 u (Metric.ball x (ℓ₀ / Λ))) ∧
+        BddAbove ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+          areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K) ∧
         letI : MeasurableSpace S := borel S
         letI : BorelSpace S := ⟨rfl⟩
         μH[1] {x | x ∈ K ∧ u x = 0} ≤
-          ENNReal.ofReal (C * (Real.sqrt (|lam| + 1 + V₀ + V₁) + B)) :=
+          ENNReal.ofReal (C * (Real.sqrt (|lam| + 1 + V₀ + V₁) +
+            sSup ((fun x => Real.log (areaL2 u (Metric.ball x (Λ * 1000 * ℓ₀)) /
+              areaL2 u (Metric.ball x (ℓ₀ / Λ)))) '' K))) :=
   growth_bound K U hK hKne hKU hU hUc hUcl
 
 end YauNodal.Surface
