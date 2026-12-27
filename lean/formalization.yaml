@@ -138,8 +138,9 @@ summary:
 status:
   scope: >-
     The twelve compared theorems state Theorems 1.1, 1.2(a), 1.2(b), 1.3, 1.4(a), 1.4(b) and 3.3, Corollaries 1.5 and 3.4, two statements of
-    Lemma 3.1, and the common form of Theorems 1.3 and 1.4. No published result and no step of the paper is a
-    hypothesis. RegistryChallenge.lean has twelve open proofs, one for each compared theorem. No other
+    Lemma 3.1, and the common form of Theorems 1.3 and 1.4. No published result is a hypothesis. Six statements take the smooth extension of the metric
+    across the boundary from Lemma 2.1 as given. They are Theorems 1.1, 1.3, 1.4(a) and 1.4(b),
+    Corollary 1.5 and the common form of Theorems 1.3 and 1.4. RegistryChallenge.lean has twelve open proofs, one for each compared theorem. No other
     file has open proofs. Not formalized: that weak eigenfunctions are classical (elliptic regularity),
     Remark 1.6, the vanishing order and the doubling bound for the lift after Theorem 1.3, Lemma 2.1 (every
     compact surface of Theorem 1.1 lies in a larger smooth surface), Lemma 2.2, Proposition 3.2, Section 4,
