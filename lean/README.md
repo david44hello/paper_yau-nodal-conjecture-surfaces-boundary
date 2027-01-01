@@ -1,3 +1,20 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. The earlier proof is registered on Palomar as [PALOMAR-2026-12-24-000179](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000179&version=1).**
+
+All 12 compared statements are proved with zero custom Lean axioms and no results from the literature assumed: six are proved directly, and six take one short step of this paper's own proof as given (smooth metric extension across the boundary, Lemma 2.1). This folder updates the earlier [v3.06 proof](https://github.com/david44hello/paper_yau-nodal-conjecture-surfaces-boundary/tree/v3.06/lean) by removing the supplied constant `B` in Theorem 1.2(b).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the 12 proved Lean declarations match the statements in `RegistryChallenge.lean` | passed |
+| Palomar | the earlier proof at the v3.06 tag was registered and independently re-checked there | registered December 24, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_yau-nodal-conjecture-surfaces-boundary/
+<!-- LIVE-LINKS-END -->
+
+Theorem numbers as in version 3 of the paper.
+
 # Lean 4 formalization: Yau's Nodal Conjecture Holds on Smooth Surfaces with Boundary
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_yau-nodal-conjecture-surfaces-boundary).
